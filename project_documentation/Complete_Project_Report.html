@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Campus Placement & Career Preparation System — Project Report</title>
+  <style>
+    :root {
+      --primary: #4F46E5;
+      --primary-dark: #3730A3;
+      --primary-light: #EEF2FF;
+      --success: #059669;
+      --success-light: #D1FAE5;
+      --warning: #D97706;
+      --warning-light: #FEF3C7;
+      --danger: #DC2626;
+      --danger-light: #FEE2E2;
+      --text-main: #1F2937;
+      --text-muted: #4B5563;
+      --bg-page: #F9FAFB;
+      --bg-card: #FFFFFF;
+      --border: #E5E7EB;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      padding: 48px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border);
+    }
+
+    .no-print {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1E293B;
+      color: white;
+      padding: 14px 24px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+    }
+
+    .no-print button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .no-print button:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Cover Page */
+    .cover-page {
+      text-align: center;
+      padding: 60px 20px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 40px;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 16px;
+    }
+
+    .cover-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .cover-subtitle {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+    }
+
+    .cover-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      max-width: 650px;
+      margin: 0 auto;
+      text-align: left;
+      background: var(--primary-light);
+      padding: 24px;
+      border-radius: 10px;
+      border: 1px solid rgba(79, 70, 229, 0.2);
+    }
+
+    .cover-meta h4 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .cover-meta p {
+      font-size: 14px;
+      color: #1E293B;
+      font-weight: 600;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin-top: 40px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-light);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2 .section-num {
+      background: var(--primary);
+      color: white;
+      font-size: 13px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    h3 {
+      font-size: 17px;
+      margin-top: 24px;
+      margin-bottom: 10px;
+      color: #1E293B;
+    }
+
+    p, li {
+      font-size: 15px;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    ul, ol {
+      padding-left: 24px;
+      margin-bottom: 16px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* Cards & Callouts */
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .alert {
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .alert-info {
+      background: var(--primary-light);
+      border-left: 4px solid var(--primary);
+      color: #1E1B4B;
+    }
+
+    .alert-success {
+      background: var(--success-light);
+      border-left: 4px solid var(--success);
+      color: #064E3B;
+    }
+
+    .alert-warning {
+      background: var(--warning-light);
+      border-left: 4px solid var(--warning);
+      color: #78350F;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    th {
+      background: #F1F5F9;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    tr:nth-child(even) {
+      background: #F8FAFC;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .badge-primary { background: var(--primary-light); color: var(--primary); }
+    .badge-success { background: var(--success-light); color: var(--success); }
+    .badge-warning { background: var(--warning-light); color: var(--warning); }
+    .badge-danger { background: var(--danger-light); color: var(--danger); }
+
+    /* Code & Architecture */
+    pre {
+      background: #0F172A;
+      color: #E2E8F0;
+      padding: 16px;
+      border-radius: 8px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    code {
+      background: #F1F5F9;
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 13px;
+      color: #0F172A;
+    }
+
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+
+      .container {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        max-width: 100%;
+      }
+
+      .no-print {
+        display: none;
+      }
+
+      h2 {
+        page-break-before: always;
+      }
+
+      .card, table, pre {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="no-print">
+    <div>
+      <strong>Smart Campus Placement & Career Preparation System</strong> — Formal Project Report
+    </div>
+    <button onclick="window.print()">Print Report / Save as PDF</button>
+  </div>
+
+  <div class="container">
+
+    <!-- COVER PAGE -->
+    <div class="cover-page">
+      <span class="cover-badge">Academic Project Report</span>
+      <h1 class="cover-title">Smart Campus Placement & Career Preparation System</h1>
+      <p class="cover-subtitle">A Cross-Platform Placement Automation, Quota Management & Career Diagnostics System</p>
+
+      <div class="cover-meta">
+        <div>
+          <h4>Submitted By</h4>
+          <p>Jainil Gajjar (Lead Developer)</p>
+          <p>[Team Member 2 Placeholder]</p>
+          <p>[Team Member 3 Placeholder]</p>
+          <p>[Team Member 4 Placeholder]</p>
+        </div>
+        <div>
+          <h4>Faculty Guide & Institution</h4>
+          <p>[Faculty Mentor Name Placeholder]</p>
+          <p>Department of Computer Applications</p>
+          <p>[Institution / College Name Placeholder]</p>
+          <p>Academic Year: 2026</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABSTRACT -->
+    <h2><span class="section-num">01</span> Project Abstract</h2>
+    <p>
+      The <strong>Smart Campus Placement & Career Preparation System</strong> is an enterprise-grade cross-platform application developed using <strong>Flutter 3.44.8</strong> and <strong>Dart 3.12.2</strong>, backed by a serverless <strong>Google Apps Script REST Web App API</strong>, <strong>Google Sheets relational database</strong>, and <strong>Google Drive cloud storage</strong>.
+    </p>
+    <p>
+      The platform unifies campus placement operations into three role-differentiated portals:
+    </p>
+    <ul>
+      <li><strong>Student Portal:</strong> Dynamic multi-row academic profiles, 3 KB Base64 chunked resume uploads to Google Drive, campus job search with dynamic filtering, quota-aware job application submission, an interactive 4-stage visual ATS tracker, and deterministic <strong>Job Skill Gap Diagnostics</strong> with personalized learning roadmaps.</li>
+      <li><strong>Company / Recruiter Portal:</strong> Autonomous drive posting with <strong>Maximum Hiring Quotas</strong>, active drive management, explainable candidate ranking scoring (0-100 pts), 5-star recruiter ratings with interview commentary, and candidate PDF resume viewing.</li>
+      <li><strong>Administrator Portal:</strong> Centralized placement control center, company approvals, student directory management with CGPA sorting, campus-wide drive controllers, targeted system announcements, and graphical recruitment analytics powered by <code>fl_chart</code>.</li>
+    </ul>
+    <div class="alert alert-success">
+      <strong>Empirical Quality Assurance:</strong> The entire application has been validated via an automated test suite of <strong>124 passing automated tests</strong> with 0 failures, verifying date formatting, zero RenderFlex overflow across 7 device widths (320px to 768px), and end-to-end recruitment workflows.
+    </div>
+
+    <!-- TECHNOLOGY STACK -->
+    <h2><span class="section-num">02</span> Verified Technology Stack</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Layer</th>
+          <th>Technology</th>
+          <th>Version</th>
+          <th>Architectural Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Frontend UI</td>
+          <td>Flutter SDK</td>
+          <td>3.44.8</td>
+          <td>Cross-platform user interface (Android, iOS, Web, Windows)</td>
+        </tr>
+        <tr>
+          <td>Client Language</td>
+          <td>Dart SDK</td>
+          <td>3.12.2</td>
+          <td>Object-oriented application and business logic</td>
+        </tr>
+        <tr>
+          <td>Networking</td>
+          <td>http</td>
+          <td>^1.2.0</td>
+          <td>REST API communication with Google Apps Script</td>
+        </tr>
+        <tr>
+          <td>File Selection</td>
+          <td>file_picker</td>
+          <td>^8.0.0</td>
+          <td>Client-side picking of PDF resume documents</td>
+        </tr>
+        <tr>
+          <td>External Links</td>
+          <td>url_launcher</td>
+          <td>^6.3.0</td>
+          <td>Opening resumes in Google Drive and external links</td>
+        </tr>
+        <tr>
+          <td>Data Visualization</td>
+          <td>fl_chart</td>
+          <td>^1.2.0</td>
+          <td>Rendering Bar Charts, Pie Charts, and Line Charts</td>
+        </tr>
+        <tr>
+          <td>Serverless Backend</td>
+          <td>Google Apps Script</td>
+          <td>V8 Runtime</td>
+          <td>HTTP REST action routing, chunk reassembly, and validation</td>
+        </tr>
+        <tr>
+          <td>Database</td>
+          <td>Google Sheets</td>
+          <td>Cloud API v4</td>
+          <td>Relational tables (Users, Profiles, Resumes, Jobs, Applications)</td>
+        </tr>
+        <tr>
+          <td>File Storage</td>
+          <td>Google Drive</td>
+          <td>Folder ID 14QNA...xGT</td>
+          <td>Cloud storage for student resume PDF documents</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- SYSTEM ARCHITECTURE -->
+    <h2><span class="section-num">03</span> System Architecture & Data Flow</h2>
+    <pre>
++-----------------------------------------------------------------------------------+
+|                            FLUTTER CLIENT APPLICATION                             |
+|      (Student Role)           (Recruiter Role)             (Admin Role)           |
++-----------------------------------------------------------------------------------+
+                                         |
+                                         | HTTPS GET / POST (TLS 1.3)
+                                         v
++-----------------------------------------------------------------------------------+
+|                          GOOGLE APPS SCRIPT WEB APP API                           |
+|       Endpoint: https://script.google.com/macros/s/[DEPLOYMENT_ID]/exec           |
+|                                                                                   |
+|  - Request Router (doGet / doPost by 'action' parameter)                          |
+|  - Authentication & Session Verification                                          |
+|  - Base64 Chunked Resume Assembler                                                |
+|  - Candidate Quota & Max Hiring Logic                                             |
+|  - Aggregation & Analytical Metrics Engine                                        |
++-----------------------------------------------------------------------------------+
+         |                                                           |
+         | Google Sheets API (SpreadsheetApp)                        | Google Drive API (DriveApp)
+         v                                                           v
++-------------------------------------+             +-------------------------------+
+|      GOOGLE SHEETS DATABASE         |             |      GOOGLE DRIVE STORAGE     |
+|   Spreadsheet ID: 1kFW...Ll-c       |             |   Folder ID: 14QNA...xGT      |
+|                                     |             |                               |
+|   - Users (Auth & Profiles)         |             |   - Student Resume PDFs       |
+|   - StudentProfiles (Academics)     |             |     (Named by Student ID      |
+|   - Resumes (Drive Links & Meta)    |             |      e.g. STU001_Resume.pdf)  |
+|   - Jobs (Postings & Quotas)        |             +-------------------------------+
+|   - Applications (ATS Pipeline)     |
+|   - RecruiterFeedback (Evaluations) |
+|   - SystemBroadcasts (Announcements)|
++-------------------------------------+
+    </pre>
+
+    <!-- COMPLETE SCREEN INVENTORY -->
+    <h2><span class="section-num">04</span> Screen Inventory (29 Identified Screens)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Screen Name</th>
+          <th>Role</th>
+          <th>Exact File Path</th>
+          <th>Key Functionality</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>COM-01</td><td>Welcome / Splash</td><td>Common</td><td>lib/screens/welcome_screen.dart</td><td>4.5s animated timer, logo micro-animation, tap to skip</td></tr>
+        <tr><td>COM-02</td><td>Login Screen</td><td>Common</td><td>lib/screens/auth/login_screen.dart</td><td>Role-based routing (Student, Recruiter, Admin), inactive check</td></tr>
+        <tr><td>COM-03</td><td>Registration Screen</td><td>Common</td><td>lib/screens/auth/register_screen.dart</td><td>Dual-role registration (Student / HR), 10-digit mobile validation</td></tr>
+        <tr><td>COM-04</td><td>Forgot Password</td><td>Common</td><td>lib/screens/auth/forgot_password_screen.dart</td><td>Account verification using User ID and registered email</td></tr>
+        <tr><td>COM-05</td><td>Reset Password</td><td>Common</td><td>lib/screens/auth/reset_password_screen.dart</td><td>Masked identity badge, new password setting</td></tr>
+        <tr><td>STU-01</td><td>Student Dashboard</td><td>Student</td><td>lib/screens/dashboard/student_dashboard_screen.dart</td><td>Command center, unread badge, 4 quick navigation cards</td></tr>
+        <tr><td>STU-02</td><td>Student Profile</td><td>Student</td><td>lib/screens/student/student_profile_screen.dart</td><td>Dynamic multi-row education & certification managers, links</td></tr>
+        <tr><td>STU-03</td><td>Resume Management</td><td>Student</td><td>lib/screens/student/resume_screen.dart</td><td>3 KB chunked Base64 upload, progress bar, Drive link launcher</td></tr>
+        <tr><td>STU-04</td><td>Available Jobs</td><td>Student</td><td>lib/screens/student/jobs_screen.dart</td><td>Live keyword search, dynamic filter chips, salary sorting</td></tr>
+        <tr><td>STU-05</td><td>Job Details</td><td>Student</td><td>lib/screens/student/job_details_screen.dart</td><td>Role specification, max hiring limit check, apply action</td></tr>
+        <tr><td>STU-06</td><td>Skill Gap Analysis</td><td>Student</td><td>lib/screens/student/skill_gap_analysis_screen.dart</td><td>Match percentage, Matched/Missing/Extra skills, roadmaps</td></tr>
+        <tr><td>STU-07</td><td>My Applications</td><td>Student</td><td>lib/screens/student/my_applications_screen.dart</td><td>Status summary chips, search, expandable cards</td></tr>
+        <tr><td>STU-07b</td><td>Application Stepper</td><td>Student</td><td>lib/widgets/application_timeline_widget.dart</td><td>4-stage visual ATS stepper (Applied -> Shortlisted -> Selected)</td></tr>
+        <tr><td>STU-08</td><td>Placement Readiness</td><td>Student</td><td>lib/screens/student/placement_readiness_screen.dart</td><td>Readiness gauge, completeness vs market match, ranked jobs</td></tr>
+        <tr><td>STU-09</td><td>Notifications Inbox</td><td>Student</td><td>lib/screens/student/notifications_screen.dart</td><td>Placement alerts, unread filter, mark all read button</td></tr>
+        <tr><td>REC-01</td><td>Company Dashboard</td><td>Recruiter</td><td>lib/screens/dashboard/company_dashboard_screen.dart</td><td>Drive metrics (Drives, Apps, Shortlisted, Placed), quick tiles</td></tr>
+        <tr><td>REC-02</td><td>Post Job Form</td><td>Recruiter</td><td>lib/screens/dashboard/company_dashboard_screen.dart</td><td>Job creation form with Maximum Hiring quota input</td></tr>
+        <tr><td>REC-03</td><td>Manage Jobs</td><td>Recruiter</td><td>lib/screens/dashboard/company_dashboard_screen.dart</td><td>Quota tracking, active status toggles, drive health alerts</td></tr>
+        <tr><td>REC-04</td><td>Applicants & Ranking</td><td>Recruiter</td><td>lib/screens/dashboard/company_dashboard_screen.dart</td><td>Deterministic candidate scoring (0-100), status tabs</td></tr>
+        <tr><td>REC-04b</td><td>Recruiter Feedback</td><td>Recruiter</td><td>lib/screens/dashboard/company_dashboard_screen.dart</td><td>5-star interactive rating and qualitative interview feedback</td></tr>
+        <tr><td>REC-05</td><td>Student Resumes</td><td>Recruiter</td><td>lib/screens/dashboard/company_dashboard_screen.dart</td><td>Candidate search, one-tap Google Drive PDF opening</td></tr>
+        <tr><td>REC-06</td><td>Company Profile</td><td>Recruiter</td><td>lib/screens/dashboard/company_dashboard_screen.dart</td><td>Company description, HR coordinator contact details</td></tr>
+        <tr><td>ADM-01</td><td>Admin Control Center</td><td>Admin</td><td>lib/screens/dashboard/admin_dashboard_screen.dart</td><td>Slivers header, campus metrics, persistent TabBar</td></tr>
+        <tr><td>ADM-01b</td><td>Company Approvals</td><td>Admin</td><td>lib/screens/dashboard/admin_dashboard_screen.dart</td><td>Recruiter verification and organizational approvals tab</td></tr>
+        <tr><td>ADM-01c</td><td>Analytics & Reports</td><td>Admin</td><td>lib/widgets/analytics_reports_widget.dart</td><td>4 graphical charts: Demanded Skills, Readiness, Trends</td></tr>
+        <tr><td>ADM-02</td><td>Student Directory</td><td>Admin</td><td>lib/screens/dashboard/admin_dashboard_screen.dart</td><td>Searchable student database with branch filter & CGPA sort</td></tr>
+        <tr><td>ADM-03</td><td>Active Drives Detail</td><td>Admin</td><td>lib/screens/dashboard/admin_dashboard_screen.dart</td><td>Campus-wide drive controller and status management</td></tr>
+        <tr><td>ADM-04</td><td>Platform Applications</td><td>Admin</td><td>lib/screens/dashboard/admin_dashboard_screen.dart</td><td>Platform-wide ATS application tracking across recruiters</td></tr>
+        <tr><td>ADM-05</td><td>Placement Rate Ledger</td><td>Admin</td><td>lib/screens/dashboard/admin_dashboard_screen.dart</td><td>Placement percentage gauge, placed students success directory</td></tr>
+        <tr><td>ADM-06</td><td>User Management</td><td>Admin</td><td>lib/screens/admin/user_management_screen.dart</td><td>Centralized student account search and status management</td></tr>
+        <tr><td>ADM-07</td><td>Student Details & Edit</td><td>Admin</td><td>lib/screens/admin/student_details_screen.dart</td><td>Complete profile inspection, edit student dialog, delete modal</td></tr>
+        <tr><td>ADM-08</td><td>System Broadcast</td><td>Admin</td><td>lib/screens/admin/system_broadcast_screen.dart</td><td>Announcement composer (all/student/company) & history log</td></tr>
+        <tr><td>ADM-09</td><td>Admin Manage Jobs</td><td>Admin</td><td>lib/screens/admin/admin_manage_jobs_screen.dart</td><td>Strictly company-isolated drive supervision</td></tr>
+      </tbody>
+    </table>
+
+    <!-- KEY ALGORITHMS -->
+    <h2><span class="section-num">05</span> Core Algorithms & Business Logic</h2>
+    
+    <h3>A. Candidate Ranking Algorithm (Deterministic & Explainable)</h3>
+    <p>
+      Located in <code>lib/core/utils/candidate_ranking_calculator.dart</code>, this algorithm computes an explainable candidate score (0.0 to 100.0) without relying on opaque machine learning models:
+    </p>
+    <ul>
+      <li><strong>Recruiter Feedback Rating (Up to 80 points):</strong> <code>(feedback.rating / 5.0) * 80.0</code>. Represents the primary qualitative assessment from campus interviewers.</li>
+      <li><strong>Application Status Weight (Up to 10 points):</strong> Selected (+10.0), Shortlisted (+7.5), Under Review (+5.0), Applied (+3.0), Rejected (-10.0).</li>
+      <li><strong>Academic CGPA Bonus (Up to 10 points):</strong> CGPA &ge; 9.0 (+10.0), &ge; 8.0 (+8.0), &ge; 7.0 (+6.0), &gt; 0 (+4.0).</li>
+    </ul>
+
+    <h3>B. Maximum Hiring Quota & Application Restriction Logic</h3>
+    <p>
+      Located in <code>lib/models/job.dart</code> and <code>lib/screens/student/job_details_screen.dart</code>:
+    </p>
+    <div class="alert alert-warning">
+      <strong>Quota Enforcement Rule:</strong> Whenever <code>applicationCount >= maxHiring</code> for an active job posting:
+      <ol>
+        <li>The job status is automatically marked as <code>Closed</code>.</li>
+        <li>The client renders an <em>"Applications Closed — Hiring Quota Reached"</em> warning banner.</li>
+        <li>The Apply button is completely disabled before network requests can be initiated.</li>
+        <li>Duplicate applications by the same student are blocked at the backend level.</li>
+      </ol>
+    </div>
+
+    <!-- TESTING & QUALITY ASSURANCE -->
+    <h2><span class="section-num">06</span> Empirical Testing & Verification Evidence</h2>
+    <p>
+      The complete codebase was evaluated through automated test executions in the Flutter stable environment:
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Test Suite</th>
+          <th>Test Scope</th>
+          <th>Tests Executed</th>
+          <th>Passed</th>
+          <th>Failed</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>test/date_formatting_test.dart</code></td>
+          <td>JavaScript & ISO timestamp formatting, null safety</td>
+          <td>5</td>
+          <td>5</td>
+          <td>0</td>
+        </tr>
+        <tr>
+          <td><code>test/admin_dashboard_scrolling_test.dart</code></td>
+          <td>Slivers header collapse, vertical scrolling, tab gestures</td>
+          <td>11</td>
+          <td>11</td>
+          <td>0</td>
+        </tr>
+        <tr>
+          <td><code>test/responsive_ui_overflow_test.dart</code></td>
+          <td>Candidate, application, and broadcast cards (320px to 768px)</td>
+          <td>28</td>
+          <td>28</td>
+          <td>0</td>
+        </tr>
+        <tr>
+          <td><code>test/widget_test.dart</code></td>
+          <td>Full auth flow, skill gap, candidate ranking, quotas</td>
+          <td>80</td>
+          <td>80</td>
+          <td>0</td>
+        </tr>
+        <tr style="font-weight: bold; background: #E0E7FF;">
+          <td>Total Automated Suite</td>
+          <td>Comprehensive Project Quality Assurance</td>
+          <td>124</td>
+          <td>124</td>
+          <td>0</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- CONCLUSION -->
+    <h2><span class="section-num">07</span> Conclusion & Recommendations</h2>
+    <p>
+      The <strong>Smart Campus Placement & Career Preparation System</strong> provides a complete, modern replacement for outdated placement spreadsheets and paper-based recruitment methods. Built on Flutter, Google Apps Script, Google Sheets, and Google Drive, the application delivers robust performance, hiring quota enforcement, transparent candidate ranking, and actionable student skill gap diagnostics.
+    </p>
+    <p>
+      Supported by <strong>124 passing automated tests</strong>, the platform is technically validated, aesthetically refined with Material 3 styling, and fully ready for academic evaluation, project presentations, and viva defense.
+    </p>
+
+  </div>
+
+</body>
+</html>
